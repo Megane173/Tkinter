@@ -39,7 +39,7 @@ class Vehiculo:
     def set_Hora(self, Hora):
         self.Hora=Hora
 
-    def to_string(self):
+    def imprimir_info(self):
         msg="Placa: "+self.Placa+" Marca: "+self.Marca+ " Color: "+self.Color+ " Tipo: "+self.Tipo+" Hora: "+self.Hora
         return msg
         
@@ -129,8 +129,6 @@ class Formulario:
         botonEnviar.configure(bg="blue", fg="white", width=30)
         botonEnviar.pack(padx=10, pady=30)
 
-
-
     def tomar_datos(self):
         aux_dato="Registros: "
         Placa=self.entryPlaca.get()
@@ -139,15 +137,17 @@ class Formulario:
         Tipo=self.entryTipo.get()
         Hora=self.entryHora.get()
         self.lista_vehiculos.append(Vehiculo(Placa, Marca, Color, Tipo, Hora))
+
+        self.imprimir_datos(self.lista_vehiculos)
         
-        for v in self.lista_vehiculos:
-            var_aux= lambda v: v.to_string()
-            aux_dato="\n"+str(var_aux)
 
-        self.imprimir_datos(aux_dato)
+    def imprimir_datos(self, datos_lista):
 
-    def imprimir_datos(self, aux_dato):
-        labelResultado = Ventana.Label(self.formulario, text=aux_dato)
+        msg="Registro: "
+        for dato in datos_lista:
+            msg+="\n"+dato.imprimir_info()
+
+        labelResultado = Ventana.Label(self.formulario, text=msg)
         labelResultado.configure(bg = self.ColorAmarillo)
         labelResultado.pack(padx=10, pady=10)
     
@@ -156,6 +156,6 @@ class Formulario:
 #--------------Codigo principal--------------
 
 
-
-
-
+obj_carro=Vehiculo( "AXD872", "Toyota", "Rojo", "Residente", "14:00")
+obj_carro.imprimir_info()
+print(obj_carro)
